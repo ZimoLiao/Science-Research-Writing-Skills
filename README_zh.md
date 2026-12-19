@@ -1,170 +1,61 @@
-# 🔬 科研论文写作 — AI 写作助手
+# 科研论文写作技能
 
-> **你的专属 STEMM 论文 AI 写作教练。不是知识库——而是能帮你起草、修改、审阅和指导的主动型写作伙伴。**
+[English](README.md)
 
-本技能基于 Hilary Glasman-Deal 所著 *《Science Research Writing: For Native and Non-Native Speakers of English》*（第二版，帝国理工学院出版社），将书中的框架转化为适用于 Claude Code 和 CodeX 的**可操作写作助手**。
+这套技能依据 Hilary Glasman-Deal 的 *Science Research Writing for Native and Non-Native Speakers of English* 第二版编写，出版方为 World Scientific，[DOI 10.1142/Q0232](https://doi.org/10.1142/Q0232)。一个技能入口按任务加载各章指南，可用中文讨论写作决策，用英文完成稿件。
 
----
+## 使用示例
 
-## ✨ 能做什么
+| 任务 | 可以这样说 |
+|---|---|
+| 起草 | 根据下面的数据写 Results。区分测量结果和可能解释。 |
+| 修改 | 润色这段 Methods，明确哪些步骤沿用前人方案，哪些是我们新增的。 |
+| 审阅 | 对照引言和讨论末尾两段，指出哪些研究问题还没有回答。 |
+| 范文分析 | 按句标注这四篇摘要的功能，归纳共同结构、例外和可迁移的表达。 |
+| 写作训练 | 围绕 Discussion 中 should 的用法出一道题，等我作答后讲评。 |
 
-| 模式 | 触发方式 | 你将获得 |
-|------|---------|---------|
-| 🔧 **修改润色** | 粘贴你的草稿 | 改进后的文本 + 带注释的修改说明 |
-| ✍️ **根据笔记起草** | 提供原始数据 / 要点 / 声明 | 遵循通用模型的结构化章节草稿 |
-| 🔍 **诊断审查** | 要求审阅 | 带严重程度评级的审计报告 + 具体修复方案 |
-| 🧪 **逆向工程** | 提供已发表文章的文本 | 可复用的写作模型 + 词汇库 |
-| 🗺️ **互动指导** | "帮我写我的[某章节]" | 逐步引导，完成每个组成部分 |
+附上现有材料即可开始。目标期刊的作者指南、字数限制和近期同类文章有助于判断具体写法。原书建议用至少四篇范文建立领域模型。只有一篇时也能先做分析，并标明结论的适用范围。
 
-### 🎯 涵盖所有论文章节
+## 建立个人写作范本
 
-摘要 · 引言 · 方法 · 结果 · 讨论 · 结论 · 标题
+可以直接试用这条请求。
 
-### 🧠 应用的核心框架
+> 请根据两篇论文的 Methods 开头建立可复用范本。A 的首句是 “We used two grids to assess convergence.” B 的首句是 “To estimate drag, we recorded the force on each body.” 然后用我的材料试写一句，我要比较两个求解器。
 
-- **通用写作模型** — 每个章节经过验证的句子功能模板
-- **确定性连续谱** — 将动词强度与证据水平匹配（绝不夸大或低估）
-- **动词时态策略** — 使用时态作为信息状态和信心的信号
-- **叙事包裹** — 用意义支撑你的数据，让读者无法误解
-- **成果 vs 贡献** — 可追踪的内部成功 + 对外的学科影响
-- **句子衔接** — this/these + 名词、复现衔接、信号词
-- **评价性评论** — 拒绝裸数据；每个数据点都配有评论
-- **投稿前检查清单** — 投稿前的 10 项审计
+[范本模板](skills/science-research-writing-skills/assets/writing-model.md)将来源、观察到的规律和可复用句式分开。将生成的范本保存在项目里，下次提供旧范本和新文章即可更新。技能不会在后台收集论文或跨会话自动保存。
 
----
+## 安装
 
-## 📦 安装
+在仓库根目录执行以下命令，复制独立的 **skills/science-research-writing-skills** 目录。新版技能标识为全小写的 `science-research-writing-skills`。已安装旧版时，请替换旧副本，避免出现重复入口。根据客户端选择对应目录。
 
-### Claude Code
-
-将整个项目文件夹复制到 Claude Code 的 skills 目录：
+### Linux、macOS 或 WSL
 
 ```bash
-# Windows (PowerShell) — 将 <path> 替换为你的项目位置
-$path = "<path>\Science-Research-Writing-Skills"
-Copy-Item -Recurse $path "$env:USERPROFILE\.claude\skills\Science-Research-Writing-Skills"
-
-# macOS / Linux
-cp -r /path/to/Science-Research-Writing-Skills ~/.claude/skills/Science-Research-Writing-Skills
+root="$HOME/.agents/skills"     # Codex
+# root="$HOME/.claude/skills"   # Claude Code
+dest="$root/science-research-writing-skills"
+mkdir -p "$dest"
+cp -R skills/science-research-writing-skills/. "$dest/"
 ```
 
-安装后重启 Claude Code。
+### Windows PowerShell
 
-### CodeX
-
-将项目文件夹复制到 CodeX 的 skills 目录：
-
-```bash
-# Windows (PowerShell) — 将 <path> 替换为你的项目位置
-$path = "<path>\Science-Research-Writing-Skills"
-Copy-Item -Recurse $path "$env:USERPROFILE\.codex\skills\Science-Research-Writing-Skills"
-
-# macOS / Linux
-cp -r /path/to/Science-Research-Writing-Skills ~/.codex/skills/Science-Research-Writing-Skills
+```powershell
+$root = "$HOME\.agents\skills"     # Codex
+# $root = "$HOME\.claude\skills"   # Claude Code
+$dest = Join-Path $root 'science-research-writing-skills'
+New-Item -ItemType Directory -Force -Path $dest | Out-Null
+Copy-Item -Recurse -Force -Path '.\skills\science-research-writing-skills\*' -Destination $dest
 ```
 
----
+打开新会话，在 Codex 中使用 `$science-research-writing-skills`，在 Claude Code 中使用 `/science-research-writing-skills`。
 
-## 🚀 使用方法
+## 内容与边界
 
-使用 `/Science-Research-Writing-Skills` 调用技能，后面跟上你的需求。助手会自动判断你需要什么：
+[技能入口](skills/science-research-writing-skills/SKILL.md)包含导读、八个单元和两份附录的导航。还可以按需查看[语言选择](skills/science-research-writing-skills/references/patterns.md)、[术语与表达检索](skills/science-research-writing-skills/references/glossary.md)、[练习与讲评](skills/science-research-writing-skills/references/practice.md)、[全文交叉检查](skills/science-research-writing-skills/references/cheatsheet.md)和[第二版页码对照](skills/science-research-writing-skills/references/source-map.md)。
 
-### 🔧 修改润色
+写作指南可以离线使用，采用方法转述和原创例题。需要核对原句、文献选段、原题答案或完整语言索引时，请使用可访问的原书。仓库不分发原书 PDF。通用模型用于分析读者需要和期刊惯例，不能仅凭缺少某一项功能判定稿件有误。
 
-```
-/Science-Research-Writing-Skills
-这是我的引言部分，帮我润色。
-```
+## 开发验证
 
-### ✍️ 根据笔记起草
-
-```
-/Science-Research-Writing-Skills
-帮我写结果部分。我们的发现如下：
-- XRD 显示在 600°C 出现晶相
-- 添加 5wt% 填料后拉伸强度提高 40%
-- SEM 图像显示均匀分散
-```
-
-### 🔍 诊断审查
-
-```
-/Science-Research-Writing-Skills
-审阅我的讨论部分。
-```
-
-### 🧪 逆向工程目标期刊文章
-
-```
-/Science-Research-Writing-Skills
-分析这篇 Nature Materials 论文的引言。
-```
-
-### 🗺️ 互动指导
-
-```
-/Science-Research-Writing-Skills
-帮我写摘要。我的论文是关于……
-```
-
-> 💡 **提示**：你也可以用简写——只需描述你的需求，助手会自动匹配正确的模式。
-
----
-
-## 📂 项目结构
-
-```
-Science-Research-Writing-Skills/
-├── SKILL.md                    # 主技能定义 + 操作指令
-├── cheatsheet.md               # 快速审计清单 + 修复指南
-├── patterns.md                 # 8 种写作模式及操作步骤
-├── glossary.md                 # 关键术语定义
-├── references/                 # 详细参考文件（按需读取）
-│   ├── 00-introduction-writing-for-a-reader.md
-│   ├── 01-writing-the-introduction.md
-│   ├── 02-writing-about-methods.md
-│   ├── 03-writing-about-results.md
-│   ├── 04-writing-the-discussion.md
-│   ├── 05-writing-the-conclusion.md
-│   ├── 06-writing-the-abstract.md
-│   ├── 07-writing-the-title.md
-│   ├── 08-checklist-and-tips.md
-│   ├── appendix-a-prefixes-in-science-writing.md
-│   └── appendix-b-research-verbs.md
-├── README.md                   # 英文说明
-└── README_zh.md                # 本文件
-```
-
----
-
-## 📖 基于原著
-
-**Glasman-Deal, H.** (2021). *Science Research Writing: For Native and Non-Native Speakers of English* (2nd ed.). Imperial College Press.
-
-本书的框架、模型和技巧已被提取、整理并转化为交互式 AI 助手。所有写作原则均基于对数千篇成功发表的 STEMM 研究文章的分析。
-
----
-
-## 🎓 适用人群
-
-- 📝 正在写第一篇论文的**研究生**
-- 🔬 想写得更快更好的**博士后和科研人员**
-- 🌍 正在应对英文学术发表的**非英语母语者**
-- 📊 希望提高论文接收率的**所有 STEMM 领域研究者**（科学、技术、工程、数学、医学）
-
----
-
-## ⚙️ 平台支持
-
-| 平台 | 状态 |
-|----------|--------|
-| 🖥️ Claude Code (命令行) | ✅ 完全支持 |
-| 🖥️ Claude Code (桌面应用) | ✅ 完全支持 |
-| 💻 Claude Code (IDE 扩展) | ✅ 完全支持 |
-| 🔧 CodeX | ✅ 完全支持 |
-
----
-
-<p align="center">
-  <sub>🤖 为 AI 辅助科研写作时代而生。基于证据，而非猜测。</sub>
-</p>
+[验证用例](tests/README.md)包含技能包检查和独立写作测试。测试及仓库说明无需复制到安装目录。

@@ -1,172 +1,57 @@
-# 🔬 Science Research Writing — AI Writing Assistant
+# Science Research Writing Skills
 
-[中文版](./README_zh.md)
+[中文说明](README_zh.md)
 
-> **Your personal AI coach for STEMM research papers. Not a knowledge base — an active writing partner that drafts, revises, reviews, and guides.**
+Use one skill to work on an English research paper from the first outline to the final title. It follows Hilary Glasman-Deal's *Science Research Writing for Native and Non-Native Speakers of English*, second edition, World Scientific, [DOI 10.1142/Q0232](https://doi.org/10.1142/Q0232).
 
-Built on Hilary Glasman-Deal's *"Science Research Writing: For Native and Non-Native Speakers of English"* (2nd Ed., Imperial College London), this skill transforms the book's frameworks into an **actionable writing assistant** for Claude Code and CodeX.
+## Try it
 
----
+- **Draft** — “Write Results from these notes. Keep measured values separate from possible explanations.”
+- **Revise** — “Polish the following Methods. Make clear which steps we adapted from Lee and which we added.”
+- **Review** — “Compare my Introduction with the final two paragraphs of Discussion. Which promises are unanswered?”
+- **Model target articles** — “Label the sentence functions in these four abstracts. Show what recurs and where the papers diverge.”
+- **Practise** — “Give me a short exercise on *should* in the Discussion. Wait for my answer before explaining.”
 
-## ✨ What This Skill Does
+Supply the material you want to use. Journal instructions, word limits and recent comparable papers help tailor the response. The book recommends at least four examples for building a field model. You can start with a fragment or one example.
 
-| Mode | Trigger | You Get |
-|------|---------|---------|
-| 🔧 **Revise & Polish** | Paste your draft text | Improved text with annotated changes |
-| ✍️ **Draft from Notes** | Provide raw data / bullet points / claims | Structured section draft following generic models |
-| 🔍 **Diagnostic Review** | Ask for a review | Audit report with severity ratings + specific fixes |
-| 🧪 **Reverse-Engineer** | Provide published article text | Reusable writing model + vocabulary bank |
-| 🗺️ **Interactive Guide** | "Help me write my [section]" | Step-by-step walk-through for each component |
+## Build a personal writing model
 
-### 🎯 Covers All Paper Sections
+Try “Use A and B to build a reusable Methods template. A begins with ‘We used two grids to assess convergence.’ B begins with ‘To estimate drag, we recorded the force on each body.’ Then apply it to my notes on comparing two solvers.”
 
-Abstract · Introduction · Methods · Results · Discussion · Conclusion · Title
+The [worksheet](skills/science-research-writing-skills/assets/writing-model.md) keeps sources, observed patterns and fillable sentences separate. Save the returned model with your project and supply it with new examples to update it. The skill has no background collection or persistent library.
 
-### 🧠 Key Frameworks Applied
+## Install
 
-- **Generic Writing Models** — proven sentence-function templates for each section
-- **Certainty Continuum** — match verb strength to evidence level (never overclaim or underclaim)
-- **Verb Tense Strategy** — tense as a signal of information status and confidence
-- **Narrative Wrap** — scaffold your data with meaning so readers can't misunderstand
-- **Achievement vs. Contribution** — trackable internal success + outward-facing impact
-- **Sentence Linking** — this/these + noun, repetition linkage, signal words
-- **Evaluative Comments** — no naked numbers; every data point gets commentary
-- **Pre-submission Checklist** — 10-point audit before you submit
+Run the commands from the repository root to copy the self-contained **skills/science-research-writing-skills** folder. The skill identifier is now lowercase, `science-research-writing-skills`. Replace an older installation to avoid duplicate entries. Choose the destination for your client.
 
----
-
-## 📦 Installation
-
-### Claude Code
-
-Copy the entire project folder to your Claude Code skills directory:
+### Linux, macOS or WSL
 
 ```bash
-# Windows (PowerShell) — replace <path> with your project location
-$path = "<path>\Science-Research-Writing-Skills"
-Copy-Item -Recurse $path "$env:USERPROFILE\.claude\skills\Science-Research-Writing-Skills"
-
-# macOS / Linux
-cp -r /path/to/Science-Research-Writing-Skills ~/.claude/skills/Science-Research-Writing-Skills
+root="$HOME/.agents/skills"     # Codex
+# root="$HOME/.claude/skills"   # Claude Code
+dest="$root/science-research-writing-skills"
+mkdir -p "$dest"
+cp -R skills/science-research-writing-skills/. "$dest/"
 ```
 
-Then restart Claude Code.
+### Windows PowerShell
 
-### CodeX
-
-Copy the project folder to your CodeX skills directory:
-
-```bash
-# Windows (PowerShell) — replace <path> with your project location
-$path = "<path>\Science-Research-Writing-Skills"
-Copy-Item -Recurse $path "$env:USERPROFILE\.codex\skills\Science-Research-Writing-Skills"
-
-# macOS / Linux
-cp -r /path/to/Science-Research-Writing-Skills ~/.codex/skills/Science-Research-Writing-Skills
+```powershell
+$root = "$HOME\.agents\skills"     # Codex
+# $root = "$HOME\.claude\skills"   # Claude Code
+$dest = Join-Path $root 'science-research-writing-skills'
+New-Item -ItemType Directory -Force -Path $dest | Out-Null
+Copy-Item -Recurse -Force -Path '.\skills\science-research-writing-skills\*' -Destination $dest
 ```
 
----
+Start a new session and select `$science-research-writing-skills` in Codex or `/science-research-writing-skills` in Claude Code.
 
-## 🚀 Usage
+## Coverage and limits
 
-Invoke the skill with `/Science-Research-Writing-Skills` followed by your request. The assistant auto-detects what you need:
+The [entry point](skills/science-research-writing-skills/SKILL.md) routes to the reader guide, Units 1–8, both appendices, [grammar decisions](skills/science-research-writing-skills/references/patterns.md), a [language finder](skills/science-research-writing-skills/references/glossary.md), [worked exercises](skills/science-research-writing-skills/references/practice.md) and a [final cross-read](skills/science-research-writing-skills/references/cheatsheet.md). The [source map](skills/science-research-writing-skills/references/source-map.md) connects these tasks to the second edition.
 
-### 🔧 Revise & Polish
+The writing guides work offline. They use paraphrases and original examples. Exact passages, published extracts, original exercise keys and full language index lookups require access to the book. Its PDF is excluded from this repository. The models describe choices that a writer can adapt to a readership and journal. A missing component alone is insufficient grounds for a correction.
 
-```
-/Science-Research-Writing-Skills
-Here's my Introduction — polish it.
-```
+## Development
 
-### ✍️ Draft from Notes
-
-```
-/Science-Research-Writing-Skills
-Write the Results section. Here's what we found:
-- XRD showed crystalline phase at 600°C
-- Tensile strength increased by 40% with 5wt% filler
-- SEM images showed uniform dispersion
-```
-
-### 🔍 Diagnostic Review
-
-```
-/Science-Research-Writing-Skills
-Review my Discussion section.
-```
-
-### 🧪 Reverse-Engineer a Target Article
-
-```
-/Science-Research-Writing-Skills
-Analyze this Introduction from a Nature Materials paper.
-```
-
-### 🗺️ Interactive Guide
-
-```
-/Science-Research-Writing-Skills
-Help me write my Abstract. My paper is about...
-```
-
-> 💡 **Pro tip**: You can also use shorthand — just describe what you need. The assistant figures out the right mode.
-
----
-
-## 📂 Project Structure
-
-```
-Science-Research-Writing-Skills/
-├── SKILL.md                    # Main skill definition + operating instructions
-├── cheatsheet.md               # Quick audit checklists + fix guides
-├── patterns.md                 # 8 writing patterns with application steps
-├── glossary.md                 # Key terms defined
-├── references/                 # Detailed reference files (read on demand)
-│   ├── 00-introduction-writing-for-a-reader.md
-│   ├── 01-writing-the-introduction.md
-│   ├── 02-writing-about-methods.md
-│   ├── 03-writing-about-results.md
-│   ├── 04-writing-the-discussion.md
-│   ├── 05-writing-the-conclusion.md
-│   ├── 06-writing-the-abstract.md
-│   ├── 07-writing-the-title.md
-│   ├── 08-checklist-and-tips.md
-│   ├── appendix-a-prefixes-in-science-writing.md
-│   └── appendix-b-research-verbs.md
-├── README.md                   # This file
-└── README_zh.md                # 中文说明
-```
-
----
-
-## 📖 Based On
-
-**Glasman-Deal, H.** (2021). *Science Research Writing: For Native and Non-Native Speakers of English* (2nd ed.). Imperial College Press.
-
-The book's frameworks, models, and techniques have been extracted, organized, and transformed into an interactive AI assistant. All writing principles are grounded in the analysis of thousands of successfully published STEMM research articles.
-
----
-
-## 🎓 Who This Is For
-
-- 📝 **Graduate students** writing their first paper
-- 🔬 **Postdocs & researchers** who want to write faster and better
-- 🌍 **Non-native English speakers** navigating English-language science publishing
-- 📊 **Anyone in STEMM** (Science, Technology, Engineering, Mathematics, Medicine) who wants their papers accepted at higher rates
-
----
-
-## ⚙️ Platform Support
-
-| Platform | Status |
-|----------|--------|
-| 🖥️ Claude Code (CLI) | ✅ Full support |
-| 🖥️ Claude Code (Desktop App) | ✅ Full support |
-| 💻 Claude Code (IDE extensions) | ✅ Full support |
-| 🔧 CodeX | ✅ Full support |
-
----
-
-<p align="center">
-  <sub>🤖 Built for the AI-assisted science writing era. Based on evidence, not guesses.</sub>
-</p>
+See [verification cases](tests/README.md) for package checks and independent writing exercises. Tests and repository documentation stay outside the installed skill.
